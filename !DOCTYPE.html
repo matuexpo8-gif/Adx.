@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Buen día ❤️</title>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+      color: #e5e7eb;
+      min-height: 100vh;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* corazones animados de fondo */
+    .heart {
+      position: fixed;
+      bottom: -10vh;
+      font-size: 18px;
+      color: #fb7185;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-130vh);
+        opacity: 0;
+      }
+    }
+
+    /* secciones */
+    .section {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      color: #9ca3af;
+    }
+
+    .final-box {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 16px;
+      padding: 24px 20px;
+      max-width: 500px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+    }
+
+    .final-msg {
+      font-size: clamp(1.25rem, 3.4vw, 1.6rem);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .final-note {
+      font-size: 0.9rem;
+      color: #f9a8d4;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sección 1 -->
+  <section class="section">
+    <div>
+      <div class="title">Bajá 👇</div>
+      <div class="subtitle">(tengo algo para vos más abajo)</div>
+    </div>
+  </section>
+
+  <!-- Sección 2 -->
+  <section class="section">
+    <div>
+      <div class="title">Bajá un poquito más… 😉</div>
+      <div class="subtitle">prometo que vale la pena</div>
+    </div>
+  </section>
+
+  <!-- Sección 3: mensaje final -->
+  <section class="section">
+    <div class="final-box">
+      <div class="final-msg">
+        buen día amor, sos primer pensamiento del día y mi favorito 🤍
+      </div>
+      <div class="final-note">
+        (si llegaste hasta acá, recordá que te amo y que ansío mucho verte hoy)
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // corazones que suben
+    const heartEmojis = ["❤️","💗","💓","💖","💕","💘","💞","❤️‍🩹","🤍","❣️"];
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (16 + Math.random() * 16) + "px";
+      const duration = 5 + Math.random() * 4;
+      heart.style.animationDuration = duration + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, (duration + 1) * 1000);
+    }
+
+    setInterval(createHeart, 350);
+  </script>
+</body>
+</html>
